@@ -77,6 +77,7 @@
 			gap: 0.6rem;
 		}
 
+		/* Бейдж и имя — один размер */
 		.banner-badge {
 			display: inline-flex;
 			align-items: center;
@@ -85,16 +86,23 @@
 			background: rgba(255, 46, 46, 0.15);
 			border: 1px solid rgba(255, 46, 46, 0.5);
 			border-radius: 50px;
-			font-size: 0.85rem;
-			font-weight: 700;
-			letter-spacing: 2px;
+			font-size: 3.4rem;
+			font-weight: 900;
+			letter-spacing: 4px;
 			text-transform: uppercase;
 			color: #ff8c00;
 			backdrop-filter: blur(6px);
+			line-height: 1.15;
+			background-clip: text;
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: #ff8c00;
+			background: transparent;
+			border: none;
+			padding: 0;
 		}
 
 		.banner-badge i {
-			font-size: 1.1rem;
+			font-size: 3.4rem;
 			color: #ff2e2e;
 		}
 
@@ -542,9 +550,10 @@
 				display: block;
 			}
 
-			.diploma-banner h1 { font-size: 2rem; letter-spacing: 2px; }
+			.diploma-banner h1,
+			.banner-badge { font-size: 2rem; letter-spacing: 2px; }
+			.banner-badge i { font-size: 2rem; }
 			.diploma-banner h1 span { font-size: 1rem; letter-spacing: 3px; }
-			.banner-badge { font-size: 0.7rem; padding: 0.35rem 0.9rem; }
 
 			.links-section h2 { font-size: 1.5rem; }
 
