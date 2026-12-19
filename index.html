@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 	<meta charset="UTF-8">
@@ -6,8 +6,6 @@
 	<title>Lamborghini - Легендарные Суперкары</title>
 	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 	<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-	<!-- Подключение стилей онлайн-формы -->
-	<link rel="stylesheet" href="./online_form_drweb.css">
 	<style>
 		* {
 			margin: 0;
@@ -21,6 +19,177 @@
 			color: #fff;
 			overflow-x: hidden;
 		}
+
+		/* ===== БАННЕР ДИПЛОМНОЙ РАБОТЫ (в стиле сайта) ===== */
+		.diploma-banner {
+			position: relative;
+			z-index: 1100;
+			width: 100%;
+			padding: 4rem 5% 3.5rem;
+			text-align: center;
+			background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+			background-size: 200% 200%;
+			animation: bannerGradient 10s ease infinite;
+			box-shadow: 0 10px 50px rgba(255, 46, 46, 0.25);
+			overflow: hidden;
+			margin-top: 5rem;
+			border-bottom: 3px solid #ff2e2e;
+		}
+
+		.diploma-banner::before {
+			content: '';
+			position: absolute;
+			top: -50%;
+			left: -50%;
+			width: 200%;
+			height: 200%;
+			background: linear-gradient(45deg, transparent, rgba(255, 46, 46, 0.12), transparent);
+			animation: bannerShine 5s infinite linear;
+			pointer-events: none;
+		}
+
+		@keyframes bannerShine {
+			0% { transform: rotate(0deg); }
+			100% { transform: rotate(360deg); }
+		}
+
+		.diploma-banner::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: radial-gradient(circle at 15% 25%, rgba(255, 46, 46, 0.25) 0%, transparent 45%),
+						radial-gradient(circle at 85% 75%, rgba(255, 140, 0, 0.2) 0%, transparent 45%);
+			pointer-events: none;
+		}
+
+		@keyframes bannerGradient {
+			0% { background-position: 0% 50%; }
+			50% { background-position: 100% 50%; }
+			100% { background-position: 0% 50%; }
+		}
+
+		.banner-content {
+			position: relative;
+			z-index: 2;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0.6rem;
+		}
+
+		.banner-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 0.45rem 1.2rem;
+			background: rgba(255, 46, 46, 0.15);
+			border: 1px solid rgba(255, 46, 46, 0.5);
+			border-radius: 50px;
+			font-size: 0.85rem;
+			font-weight: 700;
+			letter-spacing: 2px;
+			text-transform: uppercase;
+			color: #ff8c00;
+			backdrop-filter: blur(6px);
+		}
+
+		.banner-badge i {
+			font-size: 1.1rem;
+			color: #ff2e2e;
+		}
+
+		.diploma-banner h1 {
+			font-size: 3.4rem;
+			font-weight: 900;
+			text-transform: uppercase;
+			letter-spacing: 4px;
+			background: linear-gradient(45deg, #fff 0%, #ff2e2e 50%, #ff8c00 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			line-height: 1.15;
+			transform: perspective(600px) rotateX(6deg);
+			text-shadow: none;
+		}
+
+		.diploma-banner h1 span {
+			display: block;
+			font-size: 1.5rem;
+			font-weight: 600;
+			letter-spacing: 7px;
+			margin-top: 0.9rem;
+			color: #ccc;
+			text-transform: none;
+			transform: none;
+			-webkit-text-fill-color: #ccc;
+		}
+
+		.banner-line {
+			width: 140px;
+			height: 4px;
+			margin-top: 1.2rem;
+			background: linear-gradient(90deg, transparent, #ff2e2e, #ff8c00, transparent);
+			border-radius: 4px;
+			animation: linePulse 2s ease-in-out infinite;
+		}
+
+		@keyframes linePulse {
+			0%, 100% { opacity: 0.5; transform: scaleX(0.8); }
+			50% { opacity: 1; transform: scaleX(1.15); }
+		}
+
+		/* ===== СЕКЦИЯ ССЫЛОК ПОД БАННЕРОМ (тёмный фон в стиле сайта) ===== */
+		.links-section {
+			position: relative;
+			padding: 3rem 5%;
+			background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+			border-top: 1px solid #ff2e2e;
+			border-bottom: 1px solid #ff2e2e;
+			box-shadow: 0 0 40px rgba(255, 46, 46, 0.2);
+			text-align: center;
+		}
+
+		.links-section h2 {
+			font-size: 2rem;
+			font-weight: 900;
+			margin-bottom: 2rem;
+			text-transform: uppercase;
+			background: linear-gradient(45deg, #ff2e2e, #ff8c00);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		.links-container {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 1.5rem;
+		}
+
+		.link-card {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 1rem 2rem;
+			background: linear-gradient(145deg, #1a1a1a, #262626);
+			color: #fff;
+			text-decoration: none;
+			border-radius: 50px;
+			font-weight: 600;
+			border: 2px solid #333;
+			transition: all 0.3s ease;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			box-shadow: 0 0 15px rgba(255, 46, 46, 0.15);
+		}
+
+		.link-card:hover {
+			transform: translateY(-3px);
+			border-color: #ff2e2e;
+			box-shadow: 0 10px 25px rgba(255, 46, 46, 0.3), 0 0 25px rgba(255, 140, 0, 0.2);
+			color: #ff8c00;
+		}
+
+		.link-card i { font-size: 1.5rem; color: #ff2e2e; }
 
 		/* Header */
 		.header {
@@ -277,6 +446,42 @@
 			margin-bottom: 1.5rem;
 		}
 
+		/* Характеристики модели */
+		.model-specs {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 0.75rem;
+			margin-bottom: 1.5rem;
+			padding: 1rem;
+			background: rgba(0, 0, 0, 0.35);
+			border-radius: 12px;
+			border: 1px solid #333;
+		}
+
+		.spec-item {
+			display: flex;
+			flex-direction: column;
+			gap: 0.15rem;
+		}
+
+		.spec-label {
+			font-size: 0.7rem;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			color: #888;
+			font-weight: 600;
+		}
+
+		.spec-value {
+			font-size: 1rem;
+			font-weight: 700;
+			color: #fff;
+		}
+
+		.spec-value span {
+			color: #ff8c00;
+		}
+
 		/* Text Effects */
 		.text-3d {
 			font-size: 3rem !important;
@@ -327,157 +532,6 @@
 			margin-bottom: 1rem;
 		}
 
-		.cool-text {
-			font-size: 4rem;
-			font-weight: 900;
-			text-align: center;
-			background: linear-gradient(45deg, #ff2e2e, #ff8c00, #ff2e2e);
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-			margin: 2rem 0;
-			text-transform: uppercase;
-			letter-spacing: 3px;
-		}
-
-		/* External Links */
-		.external-links {
-			text-align: center;
-			padding: 2rem 5%;
-			background: #0a0a0a;
-			border-top: 1px solid #333;
-		}
-
-		.external-links a {
-			color: #ff2e2e;
-			text-decoration: none;
-			margin: 0 1rem;
-			font-weight: 600;
-			transition: color 0.3s ease;
-		}
-
-		.external-links a:hover {
-			color: #ff8c00;
-		}
-
-		/* Figma Button Styles */
-		.figma-section {
-			padding: 3rem 5%;
-			background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
-			text-align: center;
-			border-top: 1px solid #333;
-			border-bottom: 1px solid #333;
-		}
-
-		.figma-title {
-			font-size: 2rem;
-			font-weight: 700;
-			margin-bottom: 2rem;
-			background: linear-gradient(45deg, #ff2e2e, #ff8c00);
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-			text-transform: uppercase;
-			letter-spacing: 1px;
-		}
-
-		.figma-card {
-			max-width: 400px;
-			margin: 0 auto;
-			background: linear-gradient(145deg, #1a1a1a, #262626);
-			border-radius: 20px;
-			padding: 2.5rem;
-			border: 2px solid #333;
-			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-			transition: all 0.3s ease;
-			position: relative;
-			overflow: hidden;
-		}
-
-		.figma-card:hover {
-			transform: translateY(-5px);
-			box-shadow: 0 15px 35px rgba(255, 46, 46, 0.2);
-			border-color: #ff2e2e;
-		}
-
-		.figma-card::before {
-			content: '';
-			position: absolute;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 4px;
-			background: linear-gradient(90deg, #ff2e2e, #ff8c00);
-		}
-
-		.figma-icon {
-			font-size: 4rem;
-			margin-bottom: 1.5rem;
-			color: #fff;
-			display: inline-block;
-			background: linear-gradient(45deg, #ff2e2e, #ff8c00);
-			-webkit-background-clip: text;
-			-webkit-text-fill-color: transparent;
-			animation: float 3s ease-in-out infinite;
-		}
-
-		.figma-card h3 {
-			font-size: 1.8rem;
-			margin-bottom: 1rem;
-			color: #fff;
-			font-weight: 700;
-		}
-
-		.figma-card p {
-			color: #ccc;
-			margin-bottom: 2rem;
-			line-height: 1.6;
-			font-size: 1.1rem;
-		}
-
-		.figma-btn {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			gap: 10px;
-			padding: 1rem 2rem;
-			background: linear-gradient(45deg, #ff2e2e, #ff8c00);
-			color: white;
-			text-decoration: none;
-			border-radius: 50px;
-			font-weight: 600;
-			transition: all 0.3s ease;
-			text-transform: uppercase;
-			letter-spacing: 1px;
-			font-size: 1.1rem;
-			border: none;
-			cursor: pointer;
-			position: relative;
-			overflow: hidden;
-		}
-
-		.figma-btn::before {
-			content: '';
-			position: absolute;
-			top: 0;
-			left: -100%;
-			width: 100%;
-			height: 100%;
-			background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-			transition: 0.5s;
-		}
-
-		.figma-btn:hover::before {
-			left: 100%;
-		}
-
-		.figma-btn:hover {
-			transform: translateY(-3px);
-			box-shadow: 0 10px 25px rgba(255, 46, 46, 0.3);
-		}
-
-		.figma-btn i {
-			font-size: 1.5rem;
-		}
-
 		/* Responsive */
 		@media (max-width: 768px) {
 			.navbar {
@@ -487,6 +541,12 @@
 			.menu-icon {
 				display: block;
 			}
+
+			.diploma-banner h1 { font-size: 2rem; letter-spacing: 2px; }
+			.diploma-banner h1 span { font-size: 1rem; letter-spacing: 3px; }
+			.banner-badge { font-size: 0.7rem; padding: 0.35rem 0.9rem; }
+
+			.links-section h2 { font-size: 1.5rem; }
 
 			.home {
 				flex-direction: column;
@@ -518,12 +578,8 @@
 				font-size: 2rem !important;
 			}
 
-			.figma-title {
-				font-size: 1.8rem;
-			}
-
-			.figma-card {
-				padding: 2rem;
+			.model-specs {
+				grid-template-columns: 1fr;
 			}
 		}
 
@@ -546,24 +602,10 @@
 							 0 0 40px #ff2e2e;
 			}
 		}
-
-		@keyframes float {
-			0%, 100% { transform: translateY(0); }
-			50% { transform: translateY(-10px); }
-		}
 	</style>
 </head>
 
 <body>
-    <a href="mavstevic-dev.github.io/framer">3 D графика</a>s
-	
-	<!-- External Links -->
-	<div class="external-links">
-		<a target="_top" href="https://www.flamingtext.com/">
-			<img src="https://blog.flamingtext.com/blog/2025/10/25/flamingtext_com_1761374731_669785419.gif" border="0" alt="Logo Design by FlamingText.com" title="Logo Design by FlamingText.com">
-        </a>
-			<br/>Logo Design by <a href="https://www.flamingtext.com/">FlamingText.com</a>
-	</div>
 
 	<!-- Шапка сайта с навигацией -->
 	<header class="header">
@@ -571,14 +613,68 @@
 		<nav class="navbar">
 			<a href="#home" class="active">Home</a>
 			<a href="#models">Models</a>
-			<a href="#about">History</a>
-			<a href="#contact">Contact</a>
-			<a href="#online-form">Онлайн-заявка</a>
+			<a href="#links">Полезные ссылки</a>
 		</nav>
 		<div class="menu-icon" id="menu-icon">
 			<i class='bx bx-menu'></i>
 		</div>
 	</header>
+
+	<!-- БОЛЬШОЙ БАННЕР ДИПЛОМНОЙ РАБОТЫ -->
+	<section class="diploma-banner">
+		<div class="banner-content">
+			<div class="banner-badge">
+				<i class='bx bxs-graduation'></i>
+				Дипломная работа
+			</div>
+			<h1>
+				Авсиевич Матвей
+				<span>Lamborghini — Легендарные Суперкары</span>
+			</h1>
+			<div class="banner-line"></div>
+		</div>
+	</section>
+
+	<!-- СЕКЦИЯ ССЫЛОК ПОД БАННЕРОМ -->
+	<section class="links-section" id="links">
+		<h2>Полезные ссылки</h2>
+		<div class="links-container">
+			<a href="https://www.figma.com/proto/upv5mlPrAI6rZwmPJMPegJ/Untitled?node-id=1-2p=ft=yAaH1QUZfB0gRCb8-0scaling=min-zoomcontent-scaling=fixedpage-id=0%3A1"
+			   target="_blank" rel="noopener noreferrer"
+			   class="link-card">
+				<i class='bx bxl-figma'></i>
+				Figma Прототип
+			</a>
+
+			<a href="https://github.com/mavstevic-dev/diplom/blob/main/README.txt"
+			   target="_blank" rel="noopener noreferrer"
+			   class="link-card">
+				<i class='bx bxl-github'></i>
+				README на GitHub
+			</a>
+
+			<a href="https://github.com/mavstevic-dev/diplom"
+			   target="_blank" rel="noopener noreferrer"
+			   class="link-card">
+				<i class='bx bxl-github'></i>
+				Репозиторий диплома
+			</a>
+
+			<a href="https://www.drweb.ru"
+			   target="_blank" rel="noopener noreferrer"
+			   class="link-card">
+				<i class='bx bx-shield-alt-2'></i>
+				Dr.Web
+			</a>
+
+			<a href="https://mavstevic-dev.github.io/framer/"
+			   target="_blank" rel="noopener noreferrer"
+			   class="link-card">
+				<i class='bx bx-cube'></i>
+				3D Графика / Framer
+			</a>
+		</div>
+	</section>
 
 	<!-- Главная секция (Hero Section) -->
 	<section class="home" id="home">
@@ -587,6 +683,10 @@
 			<h3>Легендарные Итальянские Суперкары</h3>
 			<p>Приткройте для себя мощь, дизайн и инновации самых культовых моделей Lamborghini. Здесь страсть
 				сочетается с производительностью.</p>
+			<p>Основанная в 1963 году Ферруччо Ламборгини, компания из Сант-Агата-Болоньезе прошла путь от спора
+				с Энцо Феррари до одной из самых узнаваемых марок в мире. Каждый автомобиль Lamborghini — это
+				сочетание дерзкого дизайна, передовых технологий и легендарных двигателей V10 и V12, которые
+				превращают каждую поездку в событие.</p>
 			<a href="#models" class="btn">Explore Models</a>
 		</div>
 		<div class="home-img">
@@ -602,199 +702,98 @@
 		<div class="models-container">
 			<!-- Карточка 1 -->
 			<div class="model-box">
-				<div class="model-image" style="background: linear-gradient(45deg, #ff2e2e, #ff6b6b);">
-					<!-- Здесь должен быть фон-изображение -->
-				</div>
+				<div class="model-image" style="background: linear-gradient(45deg, #ff2e2e, #ff6b6b);"></div>
 				<div class="model-info">
 					<div class="text-3d">Aventador</div>
 					<p>Идеальное воплощение суперспортивного автомобиля с двигателем V12. Шедевр инженерной мысли и
 						дизайна Lamborghini Aventador — это был не просто автомобиль. Это был символ, икона и вершина
 						инженерной мысли Lamborghini на целое десятилетие. Его предсмертный рывок V12 стал гимном эпохи,
 						закончившейся с его уходом в 2022 году.</p>
+					<div class="model-specs">
+						<div class="spec-item">
+							<span class="spec-label">Двигатель</span>
+							<span class="spec-value">6.5 L <span>V12</span></span>
+						</div>
+						<div class="spec-item">
+							<span class="spec-label">Мощность</span>
+							<span class="spec-value">770 <span>л.с.</span></span>
+						</div>
+						<div class="spec-item">
+							<span class="spec-label">Разгон 0-100</span>
+							<span class="spec-value">2.8 <span>сек</span></span>
+						</div>
+						<div class="spec-item">
+							<span class="spec-label">Максималка</span>
+							<span class="spec-value">355 <span>км/ч</span></span>
+						</div>
+					</div>
 					<a href="#" class="btn">Discover</a>
 				</div>
 			</div>
 
 			<!-- Карточка 2 -->
 			<div class="model-box">
-				<div class="model-image" style="background: linear-gradient(45deg, #2e51ff, #6b8cff);">
-					<!-- Здесь должен быть фон-изображение -->
-				</div>
+				<div class="model-image" style="background: linear-gradient(45deg, #2e51ff, #6b8cff);"></div>
 				<div class="model-info">
 					<div class="animated-text">Huracán</div>
 					<p>Lamborghini Huracán — это не просто суперкар, это настоящая легенда машин, которая пришла на
 						смену невероятно популярному Gallardo и стала одним из самых успешных автомобилей в истории
 						марки. Название "Huracán" (с исп. — "ураган") продолжает традицию именования автомобилей
 						Lamborghini в честь боевых быков.</p>
+					<div class="model-specs">
+						<div class="spec-item">
+							<span class="spec-label">Двигатель</span>
+							<span class="spec-value">5.2 L <span>V10</span></span>
+						</div>
+						<div class="spec-item">
+							<span class="spec-label">Мощность</span>
+							<span class="spec-value">640 <span>л.с.</span></span>
+						</div>
+						<div class="spec-item">
+							<span class="spec-label">Разгон 0-100</span>
+							<span class="spec-value">2.9 <span>сек</span></span>
+						</div>
+						<div class="spec-item">
+							<span class="spec-label">Максималка</span>
+							<span class="spec-value">325 <span>км/ч</span></span>
+						</div>
+					</div>
 					<a href="#" class="btn">Discover</a>
 				</div>
 			</div>
 
 			<!-- Карточка 3 -->
 			<div class="model-box">
-				<div class="model-image" style="background: linear-gradient(45deg, #2eff8b, #6bffa8);">
-					<!-- Здесь должен быть фон-изображение -->
-				</div>
+				<div class="model-image" style="background: linear-gradient(45deg, #2eff8b, #6bffa8);"></div>
 				<div class="model-info">
 					<div class="neon-text">Urus</div>
 					<p>Первый в мире супер-внедорожник. Душа суперспортивного автомобиля и функциональность
 						внедорожника. Lamborghini Urus — это не просто еще одна модель в линейке. Это революция, которая
 						изменила представление о том, каким может быть внедорожник и что вообще может быть Lamborghini.
 					</p>
+					<div class="model-specs">
+						<div class="spec-item">
+							<span class="spec-label">Двигатель</span>
+							<span class="spec-value">4.0 L <span>V8 Twin-Turbo</span></span>
+						</div>
+						<div class="spec-item">
+							<span class="spec-label">Мощность</span>
+							<span class="spec-value">650 <span>л.с.</span></span>
+						</div>
+						<div class="spec-item">
+							<span class="spec-label">Разгон 0-100</span>
+							<span class="spec-value">3.6 <span>сек</span></span>
+						</div>
+						<div class="spec-item">
+							<span class="spec-label">Максималка</span>
+							<span class="spec-value">305 <span>км/ч</span></span>
+						</div>
+					</div>
 					<a href="#" class="btn">Discover</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- Красивая секция с Figma прототипом -->
-	<section class="figma-section">
-		<h2 class="figma-title">Дизайн-прототип проекта</h2>
-		<div class="figma-card">
-			<div class="figma-icon">
-				<i class='bx bxl-figma'></i>
-			</div>
-			<h3>Figma Прототип</h3>
-			<p>Ознакомьтесь с интерактивным прототипом дизайна сайта, созданным в Figma. Посмотрите макеты, анимации и пользовательские сценарии.</p>
-			<a href="https://www.figma.com/proto/upv5mlPrAI6rZwmPJMPegJ/Untitled?node-id=1-2p=ft=yAaH1QUZfB0gRCb8-0scaling=min-zoomcontent-scaling=fixedpage-id=0%3A1" 
-			   target="_blank" 
-			   rel="noopener noreferrer"
-			   class="figma-btn">
-				<i class='bx bx-link-external'></i>
-				Открыть прототип
-			</a>
-		</div>
-	</section>
-
-<!-- Секция с GitHub репозиторием -->
-<section class="github-section" style="padding: 3rem 5%; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%); border-top: 1px solid #333;">
-    <div class="github-card" style="max-width: 800px; margin: 0 auto; background: linear-gradient(145deg, #1a1a1a, #262626); border-radius: 20px; padding: 2.5rem; border: 2px solid #333; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); position: relative; overflow: hidden;">
-        <div class="github-card::before" style="content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #2eff8b, #2e51ff);"></div>
-        
-        <div style="text-align: center; margin-bottom: 2rem;">
-            <i class='bx bxl-github' style="font-size: 4rem; background: linear-gradient(45deg, #2eff8b, #2e51ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; display: inline-block;"></i>
-            <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem; font-weight: 700;">Исходный код проекта</h3>
-            <p style="color: #ccc; line-height: 1.6; margin-bottom: 1rem;">Полный код сайта и документация проекта доступны на GitHub</p>
-        </div>
-        
-        <div style="background: rgba(0, 0, 0, 0.3); padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; border: 1px solid #333;">
-            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                <i class='bx bx-folder' style="font-size: 2rem; color: #2eff8b;"></i>
-                <div>
-                    <h4 style="color: #fff; margin-bottom: 0.2rem;">Дипломный проект</h4>
-                    <p style="color: #999; font-size: 0.9rem;">mavstevic-dev/diplom</p>
-                </div>
-            </div>
-            <p style="color: #ccc; font-size: 0.95rem; line-height: 1.5;">
-                <i class='bx bx-file' style="margin-right: 8px; color: #2e51ff;"></i>
-                <strong>README.txt</strong> - документация проекта, описание функционала и инструкции по запуску
-            </p>
-        </div>
-        
-        <div style="text-align: center;">
-            <a href="https://github.com/mavstevic-dev/diplom/blob/main/README.txt" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               class="github-btn" 
-               style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 1rem 2rem; background: linear-gradient(45deg, #2eff8b, #2e51ff); color: white; text-decoration: none; border-radius: 50px; font-weight: 600; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; font-size: 1.1rem; position: relative; overflow: hidden;">
-                <span style="position: relative; z-index: 2;">
-                    <i class='bx bxl-github' style="font-size: 1.5rem;"></i>
-                    Открыть README на GitHub
-                </span>
-            </a>
-            
-            <p style="margin-top: 1.5rem; color: #999; font-size: 0.9rem;">
-                <i class='bx bx-link-external' style="margin-right: 5px;"></i>
-                Для просмотра полного репозитория:
-                <a href="https://github.com/mavstevic-dev/diplom" 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   style="color: #2eff8b; text-decoration: none; margin-left: 5px;">
-                    github.com/mavstevic-dev/diplom
-                </a>
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- Добавьте этот стиль в тег <style> в head -->
-<style>
-    .github-btn:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 10px 25px rgba(46, 255, 139, 0.3);
-    }
-    
-    .github-btn::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-        transition: 0.5s;
-    }
-    
-    .github-btn:hover::before {
-        left: 100%;
-    }
-    
-    @media (max-width: 768px) {
-        .github-section {
-            padding: 2rem 5%;
-        }
-        
-        .github-card {
-            padding: 2rem;
-        }
-    }
-</style>
-<a href="https://www.drweb.ru" 
-   target="_blank" 
-   rel="noopener noreferrer"
-   class="modern-link">
-    Dr.Web
-    <svg class="external-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-        <path d="M10.5 1.5h-3v1.5h1.94L4.97 6.97l1.06 1.06 3.47-3.47v1.94H10.5v-3zM3 3a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 3 12h6a1.5 1.5 0 0 0 1.5-1.5V7.5H9v3H3V3h3V1.5H3z"/>
-    </svg>
-</a>
-
-<a href="https://mavstevic-dev.github.io/framer/">
-  <svg class="link-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-    <path d="M13.5 10.5L21 3M16 3h5v5M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" stroke-width="2"/>
-  </svg>
-  JSitor - Online JavaScript Editor
-</a>
-
-<style>
-.modern-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  text-decoration: none;
-  border-radius: 12px;
-  font-weight: 500;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
-}
-
-.modern-link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
-  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-}
-
-.link-icon {
-  transition: transform 0.3s ease;
-}
-
-.modern-link:hover .link-icon {
-  transform: translateX(3px);
-}
-</style>
-
-
+</body>
+</html>
